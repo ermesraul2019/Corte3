@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Estadísticas</title>
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <h1>📊 Dashboard de Estadísticas</h1>
+    <p class="subtitle">Monitoreo en tiempo real del acortador de URLs</p>
+  </header>
+
+  <!-- CARDS -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <h3>Total URLs</h3>
+      <p id="totalUrls" class="stat-value">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>Clicks Totales</h3>
+      <p id="totalClicks" class="stat-value">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>Usuarios Activos</h3>
+      <p id="activeUsers" class="stat-value">0</p>
+    </div>
+    <div class="stat-card">
+      <h3>URLs Hoy</h3>
+      <p id="urlsHoy" class="stat-value">0</p>
+    </div>
+  </section>
+
+  <!-- GRÁFICA -->
+  <section class="panel">
+    <h2>📈 Gráfica de Actividad</h2>
+    <canvas id="chart" aria-label="Gráfica de actividad" role="img"></canvas>
+  </section>
+
+  <!-- SELECTOR DE DATASETS -->
+  <section class="api-section">
+    <h2>📂 Consultar dataset específico</h2>
+
+    <div class="input-group">
+      <label for="datasetSelect" class="sr-only">Dataset</label>
+      <select id="datasetSelect" class="select-input" aria-label="Seleccionar dataset">
+        <option value="">-- Seleccione un dataset --</option>
+        <option value="urls">URLs Creadas</option>
+        <option value="clicks">Clicks Totales</option>
+        <option value="usuarios">Usuarios Activos</option>
+        <option value="diario">Actividad Diaria</option>
+      </select>
+
+      <button id="datasetBtn" class="btn" type="button">Consultar</button>
+    </div>
+
+    <pre id="datasetResult" class="api-result">Aquí aparecerá el resultado del dataset seleccionado…</pre>
+  </section>
+
+  <!-- CONSULTAR API MANUAL -->
+  <section class="api-section">
+    <h2>🔎 Consulta API manual</h2>
+
+    <div class="input-group">
+      <input id="urlInput" type="text" placeholder="Ingresa un ID o parámetro…" aria-label="Parámetro de consulta" />
+      <button id="apiBtn" class="btn" type="button">Consultar</button>
+    </div>
+
+    <pre id="apiResult" class="api-result">Aquí aparecerá la respuesta de la API…</pre>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Dashboard Estadístico · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
